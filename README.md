@@ -1,4 +1,11 @@
 # PeopleDesk AI — HR/IT Helpdesk Agent
+🚀 **Live Demo:** https://peopledesk-ai.onrender.com
+
+An intelligent HR & IT Helpdesk Agent featuring RAG-based policy assistance, MCP-powered ticket management, security guardrails, PII protection, and voice interaction.
+
+**Tech Stack:** Python, FastAPI, RAG, MCP, HTML, CSS, JavaScript.
+
+**GitHub Repository:** https://github.com/psakshi2606-stack/hr-it-helpdesk-agent
 
 A small, runnable HR/IT support assistant built with FastAPI, policy retrieval, deterministic guardrails, a browser voice interface, SQLite ticketing, and an MCP server exposing ticket tools.
 
