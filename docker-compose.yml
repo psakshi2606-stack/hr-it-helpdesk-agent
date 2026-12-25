@@ -1,0 +1,9 @@
+services:
+  helpdesk:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      HELPDESK_DB: /app/data/helpdesk.db
+    volumes:
+      - ./data:/app/data
