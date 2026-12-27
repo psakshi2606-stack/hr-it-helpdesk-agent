@@ -1,8 +1,9 @@
+.env
+.admin-token.txt
+*.db
+*.sqlite3
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.venv/
-venv/
-.env
-*.db
-.DS_Store
