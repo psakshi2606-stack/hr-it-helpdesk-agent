@@ -21,12 +21,12 @@ class HelpdeskTests(unittest.TestCase):
     def test_08_unanswerable_in_scope_question(self):self.assertEqual(core.answer_question('What is my exact bonus amount?')['status'],'no_evidence')
     def test_09_pii_redaction(self):self.assertNotIn('person@example.com',core.redact_pii('Contact person@example.com'))
     def test_10_ticket_creation_and_storage(self):
-        tid=core.create_ticket('IT','VPN issue','VPN disconnects frequently','High')
-        rows=core.list_tickets();self.assertEqual(rows[0]['id'],tid);self.assertEqual(rows[0]['priority'],'High')
+        tid=core.create_ticket('IT','VPN issue','VPN disconnects frequently','High', requester_id='test-user')
+        rows=core.list_tickets(requester_id='test-user');self.assertEqual(rows[0]['id'],tid);self.assertEqual(rows[0]['priority'],'High')
     def test_11_ticket_rejects_invalid_category(self):
         with self.assertRaises(ValueError):core.create_ticket('Finance','Request','Please help me')
     def test_12_ticket_pii_redacted(self):
-        core.create_ticket('HR','Contact person@example.com','Please call 9876543210')
-        row=core.list_tickets()[0];self.assertNotIn('person@example.com',row['subject']);self.assertNotIn('9876543210',row['description'])
+        core.create_ticket('HR','Contact person@example.com','Please call 9876543210', requester_id='test-user')
+        row=core.list_tickets(requester_id='test-user')[0];self.assertNotIn('person@example.com',row['subject']);self.assertNotIn('9876543210',row['description'])
 
 if __name__=='__main__':unittest.main()
