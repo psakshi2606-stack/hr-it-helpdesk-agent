@@ -82,3 +82,32 @@ def test_api_role_and_owner_access(monkeypatch, tmp_path):
         assert update_denied.status_code == 403
         update_allowed = client.patch(f'/api/tickets/{tid}', headers={'Authorization':'Bearer it-token'}, json={'status':'Resolved'})
         assert update_allowed.status_code == 200
+
+
+def test_mcp_ticket_creation_uses_fixed_service_identity(tmp_path, monkeypatch):
+    from app import mcp_server
+
+    setup_db(tmp_path, monkeypatch)
+
+    result = mcp_server.create_helpdesk_ticket(
+        category="IT",
+        subject="VPN connection issue",
+        description="VPN disconnects frequently",
+        priority="High",
+    )
+
+    assert result["status"] == "Open"
+    assert result["requester_id"] == "mcp-service"
+
+    ticket = core.get_ticket(result["ticket_id"])
+    assert ticket["requester_id"] == "mcp-service"
+
+
+def test_mcp_exposes_only_restricted_creation_tool():
+    import asyncio
+    from app import mcp_server
+
+    tools = asyncio.run(mcp_server.mcp.list_tools())
+
+    assert [tool.name for tool in tools] == ["create_helpdesk_ticket"]
+    assert "requester_id" not in tools[0].inputSchema["properties"]

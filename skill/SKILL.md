@@ -1,6 +1,6 @@
 ---
 name: peopledesk-hr-it-helpdesk
-description: Help employees answer HR and IT policy questions from approved Markdown documents, cite the source section, and manage support tickets through the locally configured PeopleDesk MCP tools. Use for workplace policy lookup, IT support guidance, ticket creation, assignment, status updates, and helpdesk setup.
+description: Help employees answer HR and IT policy questions from approved Markdown documents, cite source sections, and create support tickets through the locally configured PeopleDesk MCP tool. Use for workplace policy lookup, IT support guidance, ticket creation, and helpdesk setup.
 ---
 
 # PeopleDesk HR & IT Helpdesk
@@ -24,12 +24,12 @@ Use this skill for HR/IT support only. Ground policy answers in the user's appro
 
 ## Ticket workflow
 Use the configured PeopleDesk MCP server only when available:
-- `create_helpdesk_ticket`: create an HR/IT request. Collect only necessary details and exclude secrets.
-- `get_helpdesk_ticket`: retrieve a ticket by ID only when the user is authorized for it.
-- `update_helpdesk_ticket`: update status, assignment or resolution only when the user's role permits it.
-- `get_recent_tickets`: global listing is disabled by default. Do not enable it in shared or production environments without an authorization boundary.
+- `create_helpdesk_ticket`: create an HR/IT request using the fixed `mcp-service` integration identity. Collect only necessary details and exclude secrets.
+- The MCP tool does not authenticate individual employees and does not support ticket retrieval, status updates, assignment, or global listing.
+- Use the authenticated FastAPI API for ticket retrieval and management. Apply the API's role and ownership restrictions.
+- Do not describe the MCP integration identity as the employee or requester who personally authenticated.
 
-Confirm success only after the tool returns a ticket ID or updated record. Do not claim that an action occurred if the tool fails.
+Confirm successful creation only after the tool returns a ticket ID. Do not claim that an action occurred if the tool fails.
 
 ## Setup
 Follow the repository README. Install dependencies in a virtual environment, configure unique bearer tokens, start the FastAPI app, and run `python -m app.mcp_server` from the repository root for local stdio MCP use. Use the buyer's own approved policies. Do not bundle credentials or private policy files in a marketplace upload.
